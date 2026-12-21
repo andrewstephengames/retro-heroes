@@ -46,10 +46,25 @@ The game can also be run on native platforms, such as `Windows` and `Linux`, by 
 
 ```
 sudo apt install g++-mingw-w64-x86-64 gcc-mingw-w64-base git
+```
+
+```
 git clone https://github.com/andrewstephengames/retro-heroes
+```
+
+```
 cd retro-heroes
+```
+
+```
 mkdir build
+```
+
+```
 cd src
+```
+
+```
 ./co
 ```
 
@@ -57,24 +72,69 @@ cd src
 
 ```
 sudo apt install g++ git
+```
+
+```
 git clone https://github.com/andrewstephengames/retro-heroes
+```
+
+```
 cd retro-heroes
+```
+
+```
 mkdir build
+```
+
+```
 cd src
+```
+
+```
 ./co
 ```
 * Web: emsdk is needed (official guide <a href="https://emscripten.org/docs/getting_started/downloads.html">here</a>, same install procedure on both Windows (WSL) and Linux
 ```
 sudo apt install git
+```
+
+```
 git clone https://github.com/emscripten-core/emsdk.git
+```
+
+```
 cd emsdk
+```
+
+```
 ./emsdk install latest
+```
+
+```
 ./emsdk activate latest
+```
+
+```
 source ./emsdk_env.sh
+```
+
+```
 git clone https://github.com/andrewstephengames/retro-heroes
+```
+
+```
 cd retro-heroes
+```
+
+```
 mkdir build
+```
+
+```
 cd src
+```
+
+```
 ./co
 ```
 
