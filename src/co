@@ -1,30 +1,31 @@
-#!/bin/sh -e
+#!/bin/sh
 clear
 EMSDK_QUIET=1
-source "/home/andrew/git/emsdk/emsdk_env.sh"
-[[ ! -d ../build ]] && mkdir ../build
+#source "/home/andrew/git/emsdk/emsdk_env.sh"
+# [[ ! -d ../build ]] && mkdir ../build
 #emcc -o index.html main.cpp -Os -Wall ./raylib/libraylib.a -I. -L. -L./raylib -s USE_GLFW=3 --shell-file shell.html -DPLATFORM_WEB
 PLATFORM="PLATFORM_DESKTOP"
 CC="g++ -pipe"
-CFLAGS="-Os -w -I. -I./include -ggdb"
-LIBS="-lraylib"
+CFLAGS="-Os -w -I. -I./lib_linux/include -ggdb"
+LIBS="-L./lib_linux/lib -lraylib"
 echo "###############################"
 echo "Linux"
 echo "###############################"
 $CC $CFLAGS -o ../build/retro-heroes main.cpp move.cpp player.cpp game.cpp $LIBS -D$PLATFORM #-DMOUSE_DEBUG # linux
 CC="x86_64-w64-mingw32-g++ -pipe"
-CFLAGS="-Os -w -I/usr/x86_64-w64-mingw32/include -I. -I./include -static-libgcc -static-libstdc++ -static -ggdb"
-LIBS="-L. -L./lib -lraylib -lopengl32 -lgdi32 -lwinmm"
+CFLAGS="-Os -w -I/usr/x86_64-w64-mingw32/include -I. -I./lib_windows/include -static-libgcc -static-libstdc++ -static -ggdb"
+LIBS="-L. -L./lib_windows/lib -lraylib -lopengl32 -lgdi32 -lwinmm"
 echo "###############################"
 echo "Windows"
 echo "###############################"
 $CC $CFLAGS -o ../build/retro-heroes.exe main.cpp move.cpp player.cpp game.cpp $LIBS -D$PLATFORM #-DMOUSE_DEBUG # windows
 PLATFORM="PLATFORM_WEB"
-CC="em++ -pipe --preload-file /home/andrew/git/retro-heroes/res"
-CFLAGS="-Os -w ./ray/libraylib.a -I. -I./include -ggdb -sUSE_GLFW=3 -sASSERTIONS -sALLOW_MEMORY_GROWTH -sEXPORTED_RUNTIME_METHODS=ccall"
+CC="em++ -pipe --preload-file /home/andrew/retro-heroes/res"
+CFLAGS="-Os -w ./raylib/libraylib.a -I. -I./include -ggdb -sUSE_GLFW=3 -sASSERTIONS -sALLOW_MEMORY_GROWTH -sEXPORTED_RUNTIME_METHODS=ccall"
 LIBS="-L."
 PAGE="--shell-file shell.html"
 echo "###############################"
 echo "Web"
 echo "###############################"
 $CC -o ../build/index.html main.cpp move.cpp player.cpp game.cpp $CFLAGS $LIBS $PAGE -D$PLATFORM #-DMOUSE_DEBUG # web
+cp -r ../res ../build/

@@ -36,6 +36,46 @@ The player wins when the other player reaches 0 HP.
 
 ## How do I play?
 
-You can play the game on <a href="https://andrewstephen.xyz/retro-heroes">my website</a> or you may self-host the game locally using a simple HTTP server such as `python -m http.server` or `XAMMP`.
+You can play the game on <a href="https://andreistefanescu.com/retro-heroes">my website</a> or you may self-host the game locally using a simple HTTP server such as `python -m http.server` or `XAMMP`.
 
-The game can also be run on native platforms, such as `Windows` and `Linux`, by using the <a href="src/co">compilation script</a> provided. Currently the script is written for `Arch Linux`, but it could be adapted for other platforms by following the <a href="https://github.com/raysan5/raylib/wiki#development-platforms">Raylib documentation</a>.
+The game can also be run on native platforms, such as `Windows` and `Linux`, by using the <a href="src/co">compilation script</a> provided.
+
+## How do I compile for native?
+
+* Windows: WSL is required (get it <a href="https://learn.microsoft.com/en-us/windows/wsl/">here</a>)
+
+```
+sudo apt install g++-mingw-w64-x86-64 gcc-mingw-w64-base git
+git clone https://github.com/andrewstephengames/retro-heroes
+cd retro-heroes
+mkdir build
+cd src
+./co
+```
+
+* Linux: similar method, distro package names may differ
+
+```
+sudo apt install g++ git
+git clone https://github.com/andrewstephengames/retro-heroes
+cd retro-heroes
+mkdir build
+cd src
+./co
+```
+* Web: emsdk is needed (official guide <a href="https://emscripten.org/docs/getting_started/downloads.html">here</a>, same install procedure on both Windows (WSL) and Linux
+```
+sudo apt install git
+git clone https://github.com/emscripten-core/emsdk.git
+cd emsdk
+./emsdk install latest
+./emsdk activate latest
+source ./emsdk_env.sh
+git clone https://github.com/andrewstephengames/retro-heroes
+cd retro-heroes
+mkdir build
+cd src
+./co
+```
+
+The resulting game binaries are in the `build` folder.
